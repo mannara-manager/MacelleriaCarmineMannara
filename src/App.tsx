@@ -1,5 +1,5 @@
 import './App.css'
-import { useEffect, useMemo, useState, type ChangeEvent } from 'react' 
+import { useEffect, useMemo, useState } from 'react' 
 
 type Unit = 'kg' | 'pz' | 'conf' | 'vaschetta'
 
@@ -64,6 +64,7 @@ function readStorage<T>(key: string, fallback: T): T {
 function App() {
   const [page, setPage] = useState('Dashboard')
 
+  const [menuOpen, setMenuOpen] = useState(false)
   const [products, setProducts] = useState<Product[]>(
     () => readStorage('mannara-products', initialProducts)
   )
@@ -481,7 +482,15 @@ function App() {
         </div>
         <p className="subtitle">GESTIONALE MACELLERIA</p>
 
-        <nav>
+        <button
+  className="mobile-menu-toggle"
+  onClick={() => setMenuOpen(!menuOpen)}
+>
+  ☰ MENU
+  <span>{menuOpen ? '−' : '+'}</span>
+</button>
+
+<nav className={menuOpen ? 'mobile-nav open' : 'mobile-nav'}>
           {[
             'Dashboard',
             'Nuova ordinazione',
@@ -495,7 +504,10 @@ function App() {
             <button
               key={p}
               className={page === p ? 'nav-item active' : 'nav-item'}
-              onClick={() => p === 'Nuova ordinazione' ? startNewOrder() : setPage(p)}
+              onClick={() => {
+  setMenuOpen(false)
+  p === 'Nuova ordinazione' ? startNewOrder() : setPage(p)
+}}
             >
               <span className="nav-icon">
                 {{
